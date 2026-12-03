@@ -86,4 +86,14 @@ uint16_t soundNowHz();  // ความถี่ที่กำลังเล�
 uint8_t soundVolume();
 void soundSetVolume(uint8_t v, bool save = true);
 
+// Shared I2C peripherals: PCF8574 (A0-A2=GND) and ADS1115 (ADDR=GND).
+void pcfBegin();
+bool pcfPresent();
+bool pcfRead(uint8_t &value);
+bool pcfWrite(uint8_t portValues);
+bool adsBegin();
+bool adsPresent();
+bool adsStart(uint8_t channel);
+bool adsRead(int16_t &raw);
+
 }  // namespace hal

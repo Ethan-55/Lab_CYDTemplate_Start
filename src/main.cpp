@@ -199,6 +199,8 @@ void setup()
     hal::soundBegin();
     hal::displayBegin();  // จอ + ค่าแก้จอที่บันทึกไว้ + ไฟหลังจอ
     hal::touchBegin();    // โหลดค่า calibrate (ถ้ายังไม่มี หน้า calibrate จะขึ้นเองหลัง splash)
+    hal::pcfBegin();
+    hal::adsBegin();
 
     lvglBegin();
     ui_init();
