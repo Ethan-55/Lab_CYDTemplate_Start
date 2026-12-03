@@ -19,6 +19,7 @@
 #include "board_config.h"
 #include "hal.h"
 #include "ui.h"
+#include "farm_control.h"
 
 // loop() มี LVGL + printf ภาษาไทย  stack 8 KB เดิมเสี่ยงล้น (ล้น = รีสตาร์ทเอง) จึงขยายเป็น 16 KB
 SET_LOOP_TASK_STACK_SIZE(16 * 1024);
@@ -201,6 +202,8 @@ void setup()
     hal::touchBegin();    // โหลดค่า calibrate (ถ้ายังไม่มี หน้า calibrate จะขึ้นเองหลัง splash)
     hal::pcfBegin();
     hal::adsBegin();
+    hal::envBegin();
+    farm::begin();
 
     lvglBegin();
     ui_init();

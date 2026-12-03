@@ -95,5 +95,12 @@ bool adsBegin();
 bool adsPresent();
 bool adsStart(uint8_t channel);
 bool adsRead(int16_t &raw);
+struct Environment {
+    bool shtPresent=false, shtValid=false, lightPresent=false, lightValid=false;
+    float temperatureC=0, humidityPct=0, lux=0;
+};
+void envBegin();
+void envUpdate(uint32_t now);
+const Environment &environment();
 
 }  // namespace hal

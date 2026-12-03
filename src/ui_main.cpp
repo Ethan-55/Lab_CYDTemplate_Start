@@ -24,9 +24,9 @@ void showSplash()
     lv_obj_set_style_bg_color(s, lv_color_hex(0x0B1A2E), 0);
     lv_obj_set_flex_flow(s, LV_FLEX_FLOW_COLUMN);
     lv_obj_set_flex_align(s, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER);
-    ui_label(s, "ESP32 CYD Dev Level 2", &font_th_24, lv_palette_main(LV_PALETTE_CYAN));
+    ui_label(s, "SMART FARM", &font_th_24, lv_color_hex(0x8FE3A5));
     ui_label(s, app::APP_NAME);
-    ui_label(s, "ตรวจจอ | จอสัมผัส | ไฟ RGB | เสียง", nullptr, lv_palette_lighten(LV_PALETTE_GREY, 2));
+    ui_label(s, "ADC MONITOR  |  I/O CONTROL", nullptr, lv_palette_lighten(LV_PALETTE_GREY, 2));
     char buf[48];
     snprintf(buf, sizeof(buf), "%s  |  จอ %s", app::FW_VERSION, hal::displayDriverName());
     ui_label(s, buf, nullptr, lv_palette_main(LV_PALETTE_GREY));
@@ -38,8 +38,9 @@ void showSplash()
 void ui_init()
 {
     lv_disp_t *disp = lv_disp_get_default();
-    lv_theme_t *th = lv_theme_default_init(disp, lv_palette_main(LV_PALETTE_BLUE), lv_palette_main(LV_PALETTE_CYAN), true, &font_th_16);
+    lv_theme_t *th = lv_theme_default_init(disp, lv_color_hex(0x38B86A), lv_color_hex(0x9BE15D), true, &font_th_16);
     lv_disp_set_theme(disp, th);
+    lv_obj_set_style_bg_color(lv_scr_act(), lv_color_hex(0x07150F), 0);
 
     gTabview = lv_tabview_create(lv_scr_act(), LV_DIR_TOP, UI_TAB_H);
     // ปิดการปัดซ้าย-ขวาเพื่อเปลี่ยนแท็บ: ลากแถบเลื่อน/วาดเส้นจะได้ไม่เปลี่ยนแท็บโดยไม่ตั้งใจ (กดที่ชื่อแท็บแทน)
@@ -48,12 +49,16 @@ void ui_init()
     lv_obj_t *tabBtns = lv_tabview_get_tab_btns(gTabview);
     lv_obj_set_style_text_font(tabBtns, &font_th_16, 0);
     lv_obj_set_style_pad_all(tabBtns, 0, 0);
+    lv_obj_set_style_bg_color(tabBtns, lv_color_hex(0x102319), LV_PART_ITEMS);
+    lv_obj_set_style_bg_color(tabBtns, lv_color_hex(0x23623B), LV_PART_ITEMS | LV_STATE_CHECKED);
+    lv_obj_set_style_text_color(tabBtns, lv_color_hex(0xB5CDBB), LV_PART_ITEMS);
+    lv_obj_set_style_text_color(tabBtns, lv_color_hex(0xD7FFD5), LV_PART_ITEMS | LV_STATE_CHECKED);
 
     struct TabDef {
         const char *name;
         void (*build)(lv_obj_t *);
     };
-    const TabDef tabs[] = {{"จอภาพ", ui_display_tab}, {"สัมผัส", ui_touch_tab}, {"PCF", ui_pcf_tab}, {"ADC", ui_adc_tab}, {"ไฟRGB", ui_led_tab}, {"เสียง", ui_sound_tab}, {"ระบบ", ui_system_tab}};
+    const TabDef tabs[] = {{"FARM", ui_adc_tab}, {"I/O", ui_pcf_tab}, {"ระบบ", ui_system_tab}};
     for (const TabDef &t : tabs) {
         lv_obj_t *page = lv_tabview_add_tab(gTabview, t.name);
         lv_obj_set_style_pad_all(page, 6, 0);
@@ -75,9 +80,13 @@ lv_obj_t *ui_card(lv_obj_t *parent, const char *title)
     lv_obj_set_size(card, LV_PCT(100), LV_SIZE_CONTENT);
     lv_obj_set_style_pad_all(card, 8, 0);
     lv_obj_set_style_pad_row(card, 6, 0);
+    lv_obj_set_style_bg_color(card, lv_color_hex(0x102319), 0);
+    lv_obj_set_style_border_color(card, lv_color_hex(0x28583A), 0);
+    lv_obj_set_style_border_width(card, 1, 0);
+    lv_obj_set_style_radius(card, 12, 0);
     lv_obj_set_flex_flow(card, LV_FLEX_FLOW_COLUMN);
     lv_obj_clear_flag(card, LV_OBJ_FLAG_SCROLLABLE);
-    if (title != nullptr) ui_label(card, title, nullptr, lv_palette_main(LV_PALETTE_CYAN));
+    if (title != nullptr) ui_label(card, title, nullptr, lv_color_hex(0x8FE3A5));
     return card;
 }
 
