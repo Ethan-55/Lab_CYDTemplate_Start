@@ -76,6 +76,12 @@ int ldrRaw();  // 0-4095 (ยิ่งสว่างยิ่งต่ำ)
 enum class Melody : uint8_t { Startup, Success, Error, Scale, Song, Count };
 constexpr const char *VOLUME_NAMES[4] = {"OFF", "LOW", "MID", "HIGH"};
 void soundBegin();
+// PCF8574 on the I2C expansion header (A0-A2 = GND, address 0x20).
+void pcfBegin();
+bool pcfPresent();
+bool pcfRead(uint8_t &value);
+bool pcfWrite(uint8_t value);
+uint8_t pcfOutputLatch();
 void soundClick();
 void soundTone(uint16_t hz, uint16_t ms);
 void soundSweep(uint16_t fromHz, uint16_t toHz, uint16_t ms);

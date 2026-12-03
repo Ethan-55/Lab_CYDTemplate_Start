@@ -26,7 +26,7 @@ void showSplash()
     lv_obj_set_flex_align(s, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER);
     ui_label(s, "ESP32 CYD Dev Level 2", &font_th_24, lv_palette_main(LV_PALETTE_CYAN));
     ui_label(s, app::APP_NAME);
-    ui_label(s, "ตรวจจอ | จอสัมผัส | ไฟ RGB | เสียง", nullptr, lv_palette_lighten(LV_PALETTE_GREY, 2));
+    ui_label(s, "PCF8574 I/O  |  Touch  |  Sound", nullptr, lv_palette_lighten(LV_PALETTE_GREY, 2));
     char buf[48];
     snprintf(buf, sizeof(buf), "%s  |  จอ %s", app::FW_VERSION, hal::displayDriverName());
     ui_label(s, buf, nullptr, lv_palette_main(LV_PALETTE_GREY));
@@ -53,7 +53,7 @@ void ui_init()
         const char *name;
         void (*build)(lv_obj_t *);
     };
-    const TabDef tabs[] = {{"จอภาพ", ui_display_tab}, {"สัมผัส", ui_touch_tab}, {"ไฟRGB", ui_led_tab}, {"เสียง", ui_sound_tab}, {"ระบบ", ui_system_tab}};
+    const TabDef tabs[] = {{"จอภาพ", ui_display_tab}, {"สัมผัส", ui_touch_tab}, {"I/O", ui_pcf_tab}, {"ไฟRGB", ui_led_tab}, {"เสียง", ui_sound_tab}, {"ระบบ", ui_system_tab}};
     for (const TabDef &t : tabs) {
         lv_obj_t *page = lv_tabview_add_tab(gTabview, t.name);
         lv_obj_set_style_pad_all(page, 6, 0);
